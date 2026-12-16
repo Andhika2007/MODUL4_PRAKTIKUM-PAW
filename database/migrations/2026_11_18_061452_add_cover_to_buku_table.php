@@ -11,18 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('buku', function (Blueprint $table) {
-            $table->String('cover')->nullable()->after('stok');
+        if (! Schema::hasColumn('buku', 'cover')) {
+            Schema::table('buku', function (Blueprint $table) {
+                $table->string('cover')->nullable()->after('stok');
             });
-            }
+        }
+    }
 
-            /**
-             * Reverse the migrations.
+    /**
+     * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::table('buku', function (Blueprint $table) {
-        $table->String('cover')->nullable()->after('stok');
-        });
+        if (Schema::hasColumn('buku', 'cover')) {
+            Schema::table('buku', function (Blueprint $table) {
+                $table->dropColumn('cover');
+            });
+        }
     }
 };
