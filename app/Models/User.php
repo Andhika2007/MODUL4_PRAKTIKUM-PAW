@@ -23,6 +23,7 @@ class User extends Authenticatable
         'email',
         'password',
         // TODO 1: Tambahkan kolom 'role' pada properti $fillable
+        'role'
     ];
 
     // TODO 1: Tambahkan method relasi peminjaman() (One-to-Many ke model Peminjaman)
